@@ -135,6 +135,9 @@ SPEAK_EXPRESSION_SHORTCUT_LABEL = "Shift + Ans"
 VOLUME_UP_TOKEN = "VOL_UP"
 VOLUME_DOWN_TOKEN = "VOL_DOWN"
 VOLUME_SHORTCUT_LABEL = "Ctrl + +  /  Ctrl + -"
+# Para o teclado USB/PC, que entrega só o token primário: os fronts completam a
+# função de Ctrl destas duas teclas com este mapa (na matriz ela vem do catálogo).
+VOLUME_TOKEN_BY_KEY: dict[str, str] = {"+": VOLUME_UP_TOKEN, "-": VOLUME_DOWN_TOKEN}
 
 # O histórico abre por TECLADO (Ctrl + Ans), nunca por um botão dedicado.
 # Ans + Ctrl foi escolhido por usar só teclas que existem na matriz 6x7 do

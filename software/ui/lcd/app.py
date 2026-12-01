@@ -43,6 +43,7 @@ from software.ui.shared.keypad import (
     NO_FUNCTION_SPEECH,
     SPEAK_EXPRESSION_TOKEN,
     VOLUME_DOWN_TOKEN,
+    VOLUME_TOKEN_BY_KEY,
     VOLUME_UP_TOKEN,
     key_description,
     spoken_token,
@@ -397,6 +398,9 @@ class CalculatorApp:
         # Idem para o AC: Ctrl + AC (Ctrl e depois Esc no PC) apaga/religa as telas.
         if primary == "AC" and secondary is None:
             secondary = BLACKOUT_TOKEN
+        # E para o volume: Ctrl + "+"/"-" também no teclado USB/PC.
+        if secondary is None:
+            secondary = VOLUME_TOKEN_BY_KEY.get(primary)
 
         # Tecla "?": modificador de consulta. Liga o modo e a PRÓXIMA tecla é
         # descrita em vez de executada. Pressionar "?" outra vez cancela.
