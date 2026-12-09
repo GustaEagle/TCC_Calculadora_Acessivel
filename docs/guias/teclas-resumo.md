@@ -17,8 +17,8 @@ desliga-se sozinho ao ser usado.
 > Isto é decisão de acessibilidade: quem opera com uma mão só, ou sem ver a tela,
 > não consegue segurar duas teclas ao mesmo tempo.
 
-Se não souber um atalho, pressione **`?`** — a voz anuncia o modo angular e todos
-os atalhos. É a única forma de descobri-los sem olhar para a tela.
+Se não souber o que uma tecla faz, pressione **`?`** e, em seguida, a tecla.
+A voz descreve as três funções dela e não a executa. `?` outra vez cancela.
 
 ---
 
@@ -26,8 +26,8 @@ os atalhos. É a única forma de descobri-los sem olhar para a tela.
 
 `0`–`9` · `+` `-` `*` `/` · `^` · `%` · `(` `)` · `=`
 
-A tecla impressa `,` produz **`.`** (ponto decimal) sozinha e **`,`** (vírgula,
-separador de argumentos) com `Shift`.
+A tecla **`.`** insere o ponto decimal sozinha e a **vírgula** (separador de
+argumentos) com `Shift`.
 
 ## Funções científicas
 
@@ -51,7 +51,7 @@ separador de argumentos) com `Shift`.
 | `Del` | apaga o último item | — | — |
 | `/` | `/` (só divisão) | — | — |
 | `+` `-` | operadores | **volume + / −** | — |
-| `,` | `.` decimal | — | `,` separador de argumentos |
+| `.` | ponto decimal | — | `,` separador de argumentos |
 | `?` | **consulta de tecla** | — | — |
 | `Shift` | liga/desliga `SHIFT` | — | — |
 | `M` | **RAD ↔ DEG** | — | — |
@@ -102,8 +102,8 @@ do ponto:
 
 | Quero | Pressiono |
 | ----- | --------- |
-| `polar(5,2)` | `Pol` `5` `Shift` `,` `2` `)` |
-| `rect(5,30)` | `Ctrl` `Pol` `5` `Shift` `,` `30` `)` |
+| `polar(5,2)` | `Pol` `5` `Shift` `.` `2` `)` |
+| `rect(5,30)` | `Ctrl` `Pol` `5` `Shift` `.` `30` `)` |
 
 ---
 

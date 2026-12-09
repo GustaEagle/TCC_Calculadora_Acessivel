@@ -13,7 +13,7 @@ Este é o teclado **oficial** da calculadora (RF-05: a entrada é exclusivamente
 | [`hw_platform/keypad_matrix.py`](../../software/hw_platform/keypad_matrix.py) | Varredura por GPIO, debounce e eventos de tecla |
 | [`ui/shared/matrix_input.py`](../../software/ui/shared/matrix_input.py) | Entrega dos eventos ao front (Tk) |
 
-As tabelas abaixo foram **geradas a partir desses módulos** — se o código mudar, elas ficam desatualizadas; regere-as em vez de as editar à mão.
+As funções abaixo seguem [`keypad.py`](../../software/ui/shared/keypad.py). As legendas da grade seguem o layout de produto. `keypad_pinout.py` ainda guarda os nomes antigos `exp` e `Shift` em SW32/SW33, e `,` em SW29; no produto essas teclas são `Shift`, `M` e `.`.
 
 ---
 
@@ -27,7 +27,7 @@ As tabelas abaixo foram **geradas a partir desses módulos** — se o código mu
   L1   sen     cos       ·       7       8       9       /
   L2   tan     log       ·       4       5       6       *
   L3  x⁻¹       ^        ·       1       2       3       -
-  L4     ?     nCr       √       0       ·       ,       +
+  L4     ?     nCr       √       0       ·       .       +
   L5  Ctrl     Shift     M     Ans       =      AC     Del
 ```
 
@@ -35,7 +35,7 @@ As tabelas abaixo foram **geradas a partir desses módulos** — se o código mu
 - **Bloco direito** (`C3`–`C6`): dígitos, operadores e as teclas de controlo.
 - `C#L#` é a **coordenada elétrica** (coluna, linha), a mesma que o scanner usa nos seus eventos e que aparece no log de bring-up.
 
-Layout visual: [mapa-keycaps.png](../keyboard-layout/mapa-keycaps.png) · [keyboard-layout/](../keyboard-layout/README.md) (KLE). Ligação elétrica de cada fio: [pinout.md §6](../raspberry-pi-4b/pinout.md). Guia do usuário: [guia-do-usuario.md](guia-do-usuario.md).
+Layout visual: [mapa-keycaps.jpg](../keyboard-layout/mapa-keycaps.jpg) · [keyboard-layout/](../keyboard-layout/README.md) (KLE). Ligação elétrica de cada fio: [pinout.md §6](../raspberry-pi-4b/pinout.md). Guia do usuário: [guia-do-usuario.md](guia-do-usuario.md).
 
 ---
 
@@ -92,7 +92,7 @@ Diferente do teclado de PC, na matriz **toda** tecla traz as suas funções secu
 | `nCr` | `nCr` (infixo) | `nPr` (infixo) | — | `C1L4` | SW26 |
 | `√` | `sqrt(` | — | — | `C2L4` | SW27 |
 | `0` | `0` | — | — | `C3L4` | SW28 |
-| `,` | `.` (ponto decimal) | — | `,` (separador de argumentos) | `C5L4` | SW29 |
+| `.` | `.` (ponto decimal) | — | `,` (separador de argumentos) | `C5L4` | SW29 |
 | `+` | `+` | **Volume +** | — | `C6L4` | SW30 |
 | `Ctrl` | liga/desliga `CTRL` | — | — | `C0L5` | SW31 |
 | `Shift` | liga/desliga `SHIFT` | — | — | `C1L5` | SW32 |
@@ -106,9 +106,9 @@ Diferente do teclado de PC, na matriz **toda** tecla traz as suas funções secu
 
 > **Linha L5.** A ordem física é `Ctrl`, `Shift`, `M`. A tecla **`M`** é a dedicada à alternância **RAD/DEG**. A notação científica `EXP` (×10ˣ) fica em **`Ctrl` + `e`** (SW6), não numa tecla própria desta linha.
 
-### A tecla `,` e o ponto decimal
+### A tecla `.` (C5L4)
 
-A tecla impressa `,` produz **`.`** (ponto decimal) quando pressionada sozinha, e **`,`** (vírgula, separador de argumentos) com `Shift`. O motor usa ponto para decimais e vírgula para separar argumentos das funções **binárias** — hoje as conversões de coordenadas: `Pol(3,4)` digita-se `Pol` `3` `Shift` `,` `4` `)`.
+A tecla `.` insere o **ponto decimal** quando pressionada sozinha, e a **vírgula** (separador de argumentos) com `Shift`. O motor usa ponto para decimais e vírgula para separar argumentos das funções **binárias** — hoje as conversões de coordenadas: `Pol(3,4)` digita-se `Pol` `3` `Shift` `.` `4` `)`.
 
 ### Conversões de coordenadas: `Pol` e `Rec`
 
@@ -116,8 +116,8 @@ Convenção das calculadoras científicas — o nome diz o **destino** da conver
 
 | Quero | Pressiono | Resultado na tela |
 | --- | --- | --- |
-| retangular → polar | `Pol` `3` `Shift` `,` `4` `)` `=` | `r = 5` / `θ = 53.13010235` |
-| polar → retangular | `Ctrl` `Pol` `5` `Shift` `,` `53.13` `)` `=` | `x = 3` / `y = 4` |
+| retangular → polar | `Pol` `3` `Shift` `.` `4` `)` `=` | `r = 5` / `θ = 53.13010235` |
+| polar → retangular | `Ctrl` `Pol` `5` `Shift` `.` `53.13` `)` `=` | `x = 3` / `y = 4` |
 
 As duas devolvem **os dois valores**, exibidos em **duas linhas** (antes o par ia numa linha só, estourava o limite do display e o primeiro valor era cortado). O ângulo respeita o modo `DEG`/`RAD` ativo. A voz anuncia «real 5, ângulo 53 vírgula 1 3 …» e «x igual a 3 e y igual a 4».
 
@@ -161,7 +161,7 @@ A consulta:
 
 - **não altera nada** — expressão, resultado, `Ans`, modo angular, volume e telas ficam como estavam;
 - descreve também os **modificadores**: `?` depois `Ctrl` descreve o `Ctrl` em vez de o ligar;
-- é igual nos **dois fronts** e em **modo somente áudio** (RF-04/RF-10);
+- é igual nos **dois fronts** (RF-04/RF-10). No modo somente áudio a consulta existe na tecla `?` do PC; a matriz física não entra nesse modo;
 - **não tem botão na tela**: é função exclusiva do teclado físico, e a posição correspondente continua vazia.
 
 No PC (desenvolvimento), a consulta sai na própria tecla `?`. No front HDMI, o antigo `Ctrl` + `Shift` juntos continua a fazer o mesmo.

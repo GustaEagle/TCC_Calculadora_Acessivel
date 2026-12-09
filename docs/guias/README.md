@@ -4,7 +4,7 @@ Como **usar** a calculadora e como **fazer o aparelho rodar**. Documentos de pro
 
 | Documento | Para quem | Conteúdo |
 | --------- | --------- | -------- |
-| [guia-do-usuario.md](guia-do-usuario.md) | Quem usa o aparelho | **Guia do usuário**: operação diária, layout, atalhos, `?`, telas e áudio |
+| [Guia do usuário](guia-do-usuario.md) · [Manual ilustrado (PNG)](manual-de-uso.png) | Quem usa o aparelho | Primeiros passos, mapa do teclado, atalhos de voz e exemplos de cálculo |
 | [guia-do-projeto.md](guia-do-projeto.md) | Quem entra no repositório | **Guia do projeto**: arquitetura, pastas, teclado, como começar a desenvolver |
 | [teclado-matriz.md](teclado-matriz.md) | Quem usa o produto | **Teclado físico (matriz 6×7)**: catálogo das 38 teclas com posição `C#L#`/`SW#`, layout da grade, funções com `Ctrl`/`Shift`, leitura por GPIO e diagnóstico |
 | [teclas-resumo.md](teclas-resumo.md) | Consulta rápida | Folha curta das teclas e atalhos |

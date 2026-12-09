@@ -4,7 +4,7 @@ O que a calculadora **deve** ser. Esta pasta é a referência normativa: quando 
 
 | Documento | Conteúdo |
 | --------- | -------- |
-| [PRD.md](PRD.md) | **Documento de requisitos de produto** (v1.5): personas, requisitos funcionais (RF) e não funcionais (RNF), saídas de vídeo, catálogo de funções, códigos de erro, SO/arranque |
+| [PRD.md](PRD.md) | **Documento de requisitos de produto** (v1.9): personas, requisitos funcionais (RF) e não funcionais (RNF), saídas de vídeo, catálogo de funções, códigos de erro, SO/arranque |
 | [materiais-e-metodos-tcc.md](materiais-e-metodos-tcc.md) | **Materiais e métodos** do TCC: componentes de hardware, especificações e finalidade de cada peça no protótipo |
 
 ## Como se lê o PRD

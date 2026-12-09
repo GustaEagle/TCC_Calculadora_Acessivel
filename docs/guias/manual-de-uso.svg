@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1440" height="2032" viewBox="0 0 1440 2032" xml:lang="pt-BR"
+     role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Manual de uso da calculadora científica acessível</title>
+  <desc id="descricao">Manual ilustrado em português com mapa das 38 teclas físicas, funções com Ctrl e Shift, atalhos de voz e seis exemplos de cálculo. A transcrição está no Guia do usuário, no mesmo diretório.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "DejaVu Sans", sans-serif; fill: #10283a; }
+      .hero-title { font-size: 71px; font-weight: 700; }
+      .hero-copy { font-size: 24px; fill: #d3e2e8; }
+      .white { fill: #ffffff; }
+      .mint { fill: #a7efcd; }
+      .label { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+      .teal { fill: #146451; }
+      .heading { font-size: 35px; font-weight: 700; }
+      .subhead { font-size: 25px; font-weight: 700; }
+      .lead { font-size: 23px; font-weight: 600; }
+      .body { font-size: 22px; }
+      .small { font-size: 19px; }
+      .muted { fill: #435b69; }
+      .bold { font-weight: 700; }
+      .center { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .rule { stroke: #c9d6d5; }
+      .paper { fill: #ffffff; }
+      .key-name { font-size: 23px; font-weight: 700; text-anchor: middle; }
+      .key-sci { fill: #e0ecef; }
+      .key-alt { fill: #c9ead9; }
+      .key-blank { fill: none; stroke-dasharray: 4 5; }
+      .key-equals { fill: #146451; stroke: #146451; }
+      .example-title { font-size: 22px; font-weight: 700; }
+      .sequence { font-size: 22px; font-weight: 600; }
+      .result { font-size: 21px; font-weight: 700; fill: #146451; }
+    </style>
+    <rect id="key" width="97" height="41" rx="8" stroke="#a9bec1"/>
+    <rect id="exercise" width="640" height="107" rx="12" fill="#ffffff" stroke="#c9d6d5"/>
+  </defs>
+
+  <rect width="1440" height="2032" fill="#f3f7f5"/>
+  <rect width="1440" height="309" fill="#10283a"/>
+  <rect y="309" width="1440" height="6" fill="#a7efcd"/>
+  <text x="64" y="61" class="label mint">MANUAL DE USO</text>
+  <text x="64" y="142" class="hero-title white">Calculadora</text>
+  <text x="64" y="213" class="hero-title white">científica acessível</text>
+  <text x="67" y="268" class="hero-copy">Teclado físico, tela e orientação por voz.</text>
+
+  <!-- Visor esquemático: ilustra o retorno do cálculo, sem simular o gabinete. -->
+  <g transform="translate(1018 49)">
+    <rect width="358" height="167" rx="22" fill="#1c3c4d" stroke="#567787" stroke-width="2"/>
+    <rect x="17" y="17" width="324" height="133" rx="11" fill="#d6f1e4"/>
+    <text x="34" y="49" class="label teal">DEG</text>
+    <path d="M34 61h290" stroke="#abcac0"/>
+    <text x="322" y="93" class="body end">8 + 2</text>
+    <text x="322" y="133" class="heading end">10</text>
+    <path d="M0 204h7l9-7v22l-9-7H0zM22 202q7 6 0 12m6-17q11 11 0 22" fill="none"
+          stroke="#a7efcd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="49" y="215" class="small white">A voz anuncia teclas e resultados.</text>
+  </g>
+
+  <!-- 01 • Comece aqui -->
+  <text x="64" y="352" class="label teal">01 / PRIMEIROS PASSOS</text>
+  <text x="64" y="391" class="heading">Comece aqui</text>
+  <circle cx="80" cy="440" r="16" fill="#c9ead9"/>
+  <text x="80" y="447" class="small bold center">1</text>
+  <text x="110" y="447" class="lead">Ligue e aguarde</text>
+  <text x="110" y="476" class="body muted">Use o LCD integrado ou um</text>
+  <text x="110" y="503" class="body muted">monitor HDMI, que tem prioridade.</text>
+  <circle cx="80" cy="547" r="16" fill="#c9ead9"/>
+  <text x="80" y="554" class="small bold center">2</text>
+  <text x="110" y="554" class="lead">Confira o modo angular</text>
+  <text x="110" y="583" class="body muted">M alterna DEG (graus) e RAD</text>
+  <text x="110" y="610" class="body muted">(radianos). A voz confirma a troca.</text>
+  <circle cx="80" cy="654" r="16" fill="#c9ead9"/>
+  <text x="80" y="661" class="small bold center">3</text>
+  <text x="110" y="661" class="lead">Digite e calcule</text>
+  <text x="110" y="690" class="body muted">Use o teclado físico e pressione =.</text>
+  <text x="110" y="717" class="body muted">Del apaga o último item.</text>
+  <text x="64" y="765" class="small muted">Se as legendas forem antigas, siga o mapa.</text>
+
+  <!-- 02 • Mapa físico, com um espaço para cada posição da matriz. -->
+  <text x="546" y="352" class="label teal">02 / MAPA DO TECLADO</text>
+  <text x="546" y="391" class="heading">Encontre cada tecla</text>
+  <rect x="546" y="413" width="830" height="324" rx="16" fill="#edf3f2" stroke="#c9d6d5"/>
+  <path d="M913 428v293" stroke="#a9bec1"/>
+  <g id="teclado" class="key-name">
+    <g transform="translate(578 425)">
+      <use xlink:href="#key" class="key-sci"/><text x="48.5" y="28">Pol</text>
+      <use xlink:href="#key" x="108" class="key-sci"/><text x="156.5" y="28">x!</text>
+      <use xlink:href="#key" x="216" class="key-sci"/><text x="264.5" y="28">Pi</text>
+      <use xlink:href="#key" x="351" class="paper"/><text x="399.5" y="28">(</text>
+      <use xlink:href="#key" x="459" class="paper"/><text x="507.5" y="28">)</text>
+      <use xlink:href="#key" x="567" class="paper"/><text x="615.5" y="28">%</text>
+      <use xlink:href="#key" x="675" class="paper"/><text x="723.5" y="28">e</text>
+    </g>
+    <g transform="translate(578 476)">
+      <use xlink:href="#key" class="key-sci"/><text x="48.5" y="28">sen</text>
+      <use xlink:href="#key" x="108" class="key-sci"/><text x="156.5" y="28">cos</text>
+      <use xlink:href="#key" x="216" class="key-blank"/>
+      <use xlink:href="#key" x="351" class="paper"/><text x="399.5" y="28">7</text>
+      <use xlink:href="#key" x="459" class="paper"/><text x="507.5" y="28">8</text>
+      <use xlink:href="#key" x="567" class="paper"/><text x="615.5" y="28">9</text>
+      <use xlink:href="#key" x="675" class="paper"/><text x="723.5" y="28">/</text>
+    </g>
+    <g transform="translate(578 527)">
+      <use xlink:href="#key" class="key-sci"/><text x="48.5" y="28">tan</text>
+      <use xlink:href="#key" x="108" class="key-sci"/><text x="156.5" y="28">log</text>
+      <use xlink:href="#key" x="216" class="key-blank"/>
+      <use xlink:href="#key" x="351" class="paper"/><text x="399.5" y="28">4</text>
+      <use xlink:href="#key" x="459" class="paper"/><text x="507.5" y="28">5</text>
+      <use xlink:href="#key" x="567" class="paper"/><text x="615.5" y="28">6</text>
+      <use xlink:href="#key" x="675" class="paper"/><text x="723.5" y="28">*</text>
+    </g>
+    <g transform="translate(578 578)">
+      <use xlink:href="#key" class="key-sci"/><text x="48.5" y="28">x⁻¹</text>
+      <use xlink:href="#key" x="108" class="key-sci"/><text x="156.5" y="28">^</text>
+      <use xlink:href="#key" x="216" class="key-blank"/>
+      <use xlink:href="#key" x="351" class="paper"/><text x="399.5" y="28">1</text>
+      <use xlink:href="#key" x="459" class="paper"/><text x="507.5" y="28">2</text>
+      <use xlink:href="#key" x="567" class="paper"/><text x="615.5" y="28">3</text>
+      <use xlink:href="#key" x="675" class="paper"/><text x="723.5" y="28">-</text>
+    </g>
+    <g transform="translate(578 629)">
+      <use xlink:href="#key" class="key-alt"/><text x="48.5" y="28">?</text>
+      <use xlink:href="#key" x="108" class="key-sci"/><text x="156.5" y="28">nCr</text>
+      <use xlink:href="#key" x="216" class="key-sci"/><text x="264.5" y="28">√</text>
+      <use xlink:href="#key" x="351" class="paper"/><text x="399.5" y="28">0</text>
+      <use xlink:href="#key" x="459" class="key-blank"/>
+      <use xlink:href="#key" x="567" class="paper"/><text x="615.5" y="30" font-size="40">.</text>
+      <use xlink:href="#key" x="675" class="paper"/><text x="723.5" y="28">+</text>
+    </g>
+    <g transform="translate(578 680)">
+      <use xlink:href="#key" class="key-alt"/><text x="48.5" y="28">Ctrl</text>
+      <use xlink:href="#key" x="108" class="key-alt"/><text x="156.5" y="28">Shift</text>
+      <use xlink:href="#key" x="216" class="key-alt"/><text x="264.5" y="28">M</text>
+      <use xlink:href="#key" x="351" class="key-alt"/><text x="399.5" y="28">Ans</text>
+      <use xlink:href="#key" x="459" class="key-equals"/><text x="507.5" y="28" class="white">=</text>
+      <use xlink:href="#key" x="567" class="key-alt"/><text x="615.5" y="28">AC</text>
+      <use xlink:href="#key" x="675" class="key-alt"/><text x="723.5" y="28">Del</text>
+    </g>
+  </g>
+  <text x="546" y="765" class="small muted">38 teclas. Os contornos tracejados indicam posições sem tecla.</text>
+  <path d="M64 791h1312" class="rule"/>
+
+  <!-- 03 • Níveis de função -->
+  <text x="64" y="828" class="label teal">03 / FUNÇÕES DAS TECLAS</text>
+  <text x="64" y="868" class="heading">Uma tecla de cada vez</text>
+  <text x="64" y="903" class="body muted">Para a função alternativa, pressione e solte</text>
+  <text x="64" y="930" class="body muted">Ctrl ou Shift. A voz confirma. Só então pressione a tecla.</text>
+  <rect x="64" y="951" width="640" height="36" rx="6" fill="#e0ecef"/>
+  <g class="small bold">
+    <text x="78" y="975">Tecla</text>
+    <text x="219" y="975">Sozinha</text>
+    <text x="368" y="975">Após Ctrl</text>
+    <text x="536" y="975">Após Shift</text>
+  </g>
+  <g class="small">
+    <path d="M64 1027h640m-640 39h640m-640 39h640m-640 39h640m-640 39h640m-640 39h640" class="rule"/>
+    <text x="78" y="1014" class="bold">log</text><text x="219" y="1014">log decimal</text><text x="368" y="1014">log natural</text><text x="536" y="1014">log em outra base</text>
+    <text x="78" y="1053" class="bold">sen / cos / tan</text><text x="219" y="1053">trigonometria</text><text x="368" y="1053">funções inversas</text><text x="536" y="1053">—</text>
+    <text x="78" y="1092" class="bold">Pol</text><text x="219" y="1092">para polar</text><text x="368" y="1092">para retangular</text><text x="536" y="1092">—</text>
+    <text x="78" y="1131" class="bold">nCr</text><text x="219" y="1131">combinação</text><text x="368" y="1131">permutação</text><text x="536" y="1131">—</text>
+    <text x="78" y="1170" class="bold">e</text><text x="219" y="1170">número de Euler</text><text x="368" y="1170">EXP (×10ˣ)</text><text x="536" y="1170">—</text>
+    <text x="78" y="1214" class="bold" font-size="28">.</text><text x="219" y="1209">ponto decimal</text><text x="368" y="1209">—</text><text x="536" y="1209">vírgula</text>
+  </g>
+  <text x="64" y="1256" class="small muted">O modificador desliga ao usar a alternativa ou ao apertá-lo</text>
+  <text x="64" y="1281" class="small muted">de novo. Se a tecla não tiver alternativa, ele continua ativo.</text>
+
+  <!-- 04 • Acessibilidade -->
+  <text x="736" y="828" class="label teal">04 / ACESSIBILIDADE</text>
+  <text x="736" y="868" class="heading">Use a calculadora pela voz</text>
+  <rect x="736" y="894" width="640" height="111" rx="14" fill="#d9efe4"/>
+  <rect x="753" y="911" width="54" height="53" rx="9" fill="#146451"/>
+  <text x="780" y="948" class="heading white center">?</text>
+  <text x="823" y="922" class="lead">Descubra o que uma tecla faz</text>
+  <text x="823" y="947" class="small">Pressione ? e depois a tecla que quer consultar.</text>
+  <text x="823" y="970" class="small">A voz descreve as funções da tecla sem executá-la.</text>
+  <text x="823" y="993" class="small">A consulta termina após uma tecla. ? de novo cancela.</text>
+  <g class="body">
+    <path d="M736 1052h640m-640 40h640m-640 40h640m-640 40h640m-640 40h640" class="rule"/>
+    <text x="736" y="1040" class="bold">Ctrl → Ans</text><text x="1008" y="1040">Ouvir o histórico de cálculos</text>
+    <text x="736" y="1080" class="bold">Shift → Ans</text><text x="1008" y="1080">Ouvir a expressão atual</text>
+    <text x="736" y="1120" class="bold">Ctrl → = ou Shift → =</text><text x="1008" y="1120">Reouvir o último resultado</text>
+    <text x="736" y="1160" class="bold">Ctrl → + ou Ctrl → -</text><text x="1008" y="1160">Aumentar ou baixar o volume</text>
+    <text x="736" y="1200" class="bold">Ctrl → AC</text><text x="1008" y="1200">Apagar ou religar as telas</text>
+  </g>
+  <text x="736" y="1256" class="small muted">Com as telas apagadas, o teclado e a voz continuam ativos.</text>
+  <text x="736" y="1281" class="small muted">AC sozinho religa as telas, mas limpa a expressão.</text>
+
+  <!-- 05 • Exemplos, sempre com as teclas na ordem de uso. -->
+  <path d="M64 1311h1312" class="rule"/>
+  <text x="64" y="1348" class="label teal">05 / PRATIQUE NO TECLADO</text>
+  <text x="64" y="1389" class="heading">Seis contas para experimentar</text>
+  <text x="64" y="1423" class="body muted">Leia → como “depois”. Comece cada exemplo com AC.</text>
+  <text x="1376" y="1423" class="small muted end">A tela usa ponto para decimais. A voz diz “vírgula”.</text>
+
+  <g transform="translate(64 1444)">
+    <use xlink:href="#exercise"/>
+    <text x="19" y="28" class="example-title">Soma com decimal</text>
+    <text x="19" y="59" class="sequence">1 → . → 5 → + → 2 → =</text>
+    <text x="19" y="88" class="result">Resultado: 3,5</text>
+  </g>
+  <g transform="translate(736 1444)">
+    <use xlink:href="#exercise"/>
+    <text x="19" y="28" class="example-title">Seno de 30 graus • DEG</text>
+    <text x="19" y="59" class="sequence">sen → 3 → 0 → ) → =</text>
+    <text x="19" y="88" class="result">Resultado: 0,5</text>
+  </g>
+  <g transform="translate(64 1563)">
+    <use xlink:href="#exercise"/>
+    <text x="19" y="28" class="example-title">Logaritmo de 8 na base 2</text>
+    <text x="19" y="59" class="sequence">Shift → log → 2 → Shift → . → 8 → ) → =</text>
+    <text x="19" y="88" class="result">Resultado: 3</text>
+  </g>
+  <g transform="translate(736 1563)">
+    <use xlink:href="#exercise"/>
+    <text x="19" y="28" class="example-title">Combinação de 5, dois a dois</text>
+    <text x="19" y="59" class="sequence">5 → nCr → 2 → =</text>
+    <text x="19" y="88" class="result">Resultado: 10</text>
+  </g>
+  <g transform="translate(64 1682)">
+    <use xlink:href="#exercise"/>
+    <text x="19" y="28" class="example-title">Notação científica • 3 × 10⁸</text>
+    <text x="19" y="59" class="sequence">3 → Ctrl → e → 8 → ) → =</text>
+    <text x="19" y="88" class="result">Resultado: 300 000 000</text>
+  </g>
+  <g transform="translate(736 1682)">
+    <use xlink:href="#exercise"/>
+    <text x="19" y="28" class="example-title">Converter (3, 4) para polar • DEG</text>
+    <text x="19" y="59" class="sequence">Pol → 3 → Shift → . → 4 → ) → =</text>
+    <text x="19" y="88" class="result">Resultado: raio 5 e ângulo ≈ 53,13°</text>
+  </g>
+
+  <rect x="64" y="1822" width="1312" height="137" rx="16" fill="#e0ecef"/>
+  <path d="M722 1843v94" class="rule"/>
+  <text x="88" y="1859" class="label teal">CONTINUE OU COMECE DE NOVO</text>
+  <text x="88" y="1896" class="body">Após =, um operador continua a partir do resultado.</text>
+  <text x="88" y="1926" class="body">Um dígito inicia outra conta. Ans insere a resposta anterior.</text>
+  <text x="746" y="1859" class="label teal">OUÇA OS AVISOS</text>
+  <text x="746" y="1896" class="body">A voz avisa se a bateria estiver baixa e anuncia</text>
+  <text x="746" y="1926" class="body">erros de cálculo. Corrija a entrada com Del ou AC.</text>
+
+  <text x="64" y="2001" class="small muted">Versão em texto e referência: docs/guias/guia-do-usuario.md</text>
+  <text x="1376" y="2001" class="label teal end">01 / 01</text>
+</svg>

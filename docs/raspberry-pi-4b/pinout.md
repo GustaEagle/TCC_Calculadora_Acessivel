@@ -132,9 +132,9 @@ Os pinos **27** e **28** estão ligados ao bus de **identificação de HAT** (EE
 
 ## 6. Matriz do teclado 6×7 — atribuição de GPIO
 
-Teclado **Cherry MX hotswap** ligado **direto ao GPIO** por cabo flat, **sem** microcontrolador (PRD §6). O esquemático KiCad (`hardware/pcb/`) nomeia apenas as nets **`Row0…Row5`** e **`Col0…Col6`**; a correspondência com os pinos do J8 é a tabela abaixo.
+Teclado **Huano Brown** (tátil, haste MX, **hotswap**) ligado **direto ao GPIO** por cabo flat, **sem** microcontrolador (PRD §6). O esquemático KiCad (`hardware/pcb/`) nomeia apenas as nets **`Row0…Row5`** e **`Col0…Col6`**; a correspondência com os pinos do J8 é a tabela abaixo.
 
-**Fonte única de verdade em código:** [`software/hw_platform/keypad_pinout.py`](../../software/hw_platform/keypad_pinout.py) — o módulo valida na importação que cada GPIO existe no J8, que BCM e pino físico batem com a tabela do §3 e que nenhuma linha está repetida. [`software/tests/test_keypad_pinout.py`](../../software/tests/test_keypad_pinout.py) trava estes valores no CI.
+**GPIOs:** [`software/hw_platform/keypad_pinout.py`](../../software/hw_platform/keypad_pinout.py) valida na importação que cada GPIO existe no J8, que BCM e pino físico batem com a tabela do §3 e que nenhuma linha está repetida. [`software/tests/test_keypad_pinout.py`](../../software/tests/test_keypad_pinout.py) trava estes valores no CI. As legendas da grade em §6.5 são as do layout de produto. Nesse módulo, SW32, SW33 e SW29 ainda se chamam `exp`, `Shift` e `,`.
 
 > **Numeração:** tudo é **0-based** e o rótulo do chicote **é** a net do esquemático: **L0 = Row0**, **C0 = Col0**. Uma posição da grade escreve-se **`C#L#`** (coluna, linha), e os switches são **`SW0…SW37`** — os mesmos componentes são `SW1…SW38` na PCB do KiCad (**SWn aqui = SW(n+1) lá**).
 
@@ -209,10 +209,10 @@ Grade vista de frente, colunas `C0…C6` da esquerda para a direita. Cada célul
 | **L1** | SW7 `sen` | SW8 `cos` | — | SW9 `7` | SW10 `8` | SW11 `9` | SW12 `/` |
 | **L2** | SW13 `tan` | SW14 `log` | — | SW15 `4` | SW16 `5` | SW17 `6` | SW18 `*` |
 | **L3** | SW19 `x^-1` | SW20 `^` | — | SW21 `1` | SW22 `2` | SW23 `3` | SW24 `-` |
-| **L4** | SW25 `?` | SW26 `nCr` | SW27 `√` | SW28 `0` | — | SW29 `,` | SW30 `+` |
+| **L4** | SW25 `?` | SW26 `nCr` | SW27 `√` | SW28 `0` | — | SW29 `.` | SW30 `+` |
 | **L5** | SW31 `Ctrl` | SW32 `Shift` | SW33 `M` | SW34 `Ans` | SW35 `=` | SW36 `AC` | SW37 `Del` |
 
-Os keycaps acima são as legendas **impressas**; a função de cada tecla está em `docs/guias/teclado-matriz.md`. Na linha L5, **`M` (SW33)** é a tecla dedicada à alternância **RAD/DEG**; a notação científica `EXP` (×10ˣ) fica em **`Ctrl` + `e`** (SW6).
+Os keycaps acima são as legendas **do produto**; a função de cada tecla está em `docs/guias/teclado-matriz.md`. Na linha L5, **`M` (SW33)** é a tecla dedicada à alternância **RAD/DEG**; a notação científica `EXP` (×10ˣ) fica em **`Ctrl` + `e`** (SW6). A tecla **`.` (SW29, C5L4)** insere o ponto decimal; com `Shift`, insere a vírgula que separa argumentos.
 
 A tecla **`?`** é a tecla de **consulta**: pressioná-la e depois outra tecla descreve as funções dessa tecla, sem a executar e sem alterar o estado (ver `docs/guias/teclado-matriz.md`).
 
@@ -229,9 +229,7 @@ A tecla **`?`** é a tecla de **consulta**: pressioná-la e depois outra tecla d
 
 ## 7. Diagrama visual
 
-A imagem `Pinout.png` serve como **referência gráfica**. Pode corresponder a outro modelo no silkscreen (ex.: Pi 3 B+); a **numeração 1…40** e as **funções da tabela acima** aplicam-se ao **Pi 4 Model B** neste projeto.
-
-![Pinout GPIO — header de 40 pinos (referência visual)](Pinout.png)
+O diagrama interativo desta pasta está em [Raspberry Pi 4 Pinout.html](Raspberry%20Pi%204%20Pinout.html). A numeração 1…40 e as funções da tabela acima aplicam-se ao **Pi 4 Model B**. A referência pública é [pinout.xyz](https://pinout.xyz/). O arquivo `Pinout.png` e o PDF do datasheet não estão nesta pasta.
 
 ---
 

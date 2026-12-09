@@ -4,15 +4,16 @@ Este diretório contém os ficheiros do layout visual do teclado:
 
 | Ficheiro | O que é |
 | -------- | ------- |
-| [mapa-keycaps.png](mapa-keycaps.png) | **Mapa das keycaps** (PNG): grade 6×7 com coluna/linha, GPIO, pino J8 e `SW#`. L5 = `Ctrl` · `Shift` · `M`. |
+| [mapa-keycaps.jpg](mapa-keycaps.jpg) | **Mapa das keycaps** (JPG): grade 6×7 com coluna/linha, GPIO, pino J8 e `SW#`. L5 = `Ctrl` · `Shift` · `M`. A tecla C5L4 é `.`. |
 | [mapa-teclado.html](mapa-teclado.html) | **Mapa interativo das 38 teclas** — abre por duplo-clique no navegador. Grade 6×7 com seletor de camada (sozinha / `Ctrl` / `Shift`), clique numa tecla para ver `SW#`, coordenada `C#L#`, as três funções e o nome que a **voz** anuncia. A linha L5 segue `Ctrl`, `Shift`, `M` (`M` = RAD/DEG). |
 | [keyboard-layout.json](keyboard-layout.json) | Layout **visual** no formato do [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) (KLE), para desenhar/imprimir a disposição física. |
 
-> O `mapa-teclado.html` é **gerado** a partir de
-> [`keypad_pinout.py`](../../software/hw_platform/keypad_pinout.py) (posições e keycaps) e
-> [`keypad.py`](../../software/ui/shared/keypad.py) (funções e nomes falados). Se o código
-> mudar, regere-o em vez de o editar à mão — os dados estão no array `KEYS` no fim do
-> ficheiro. A referência em texto das mesmas funções é
+> O `mapa-teclado.html` reúne as posições de
+> [`keypad_pinout.py`](../../software/hw_platform/keypad_pinout.py) e as funções de
+> [`keypad.py`](../../software/ui/shared/keypad.py). As legendas seguem o layout de
+> produto (`Ctrl`, `Shift`, `M` e a tecla `.`), não os nomes antigos ainda gravados
+> no código (`exp`, `Shift` e `,`). Os dados estão no array `KEYS` no fim do
+> ficheiro. A referência em texto é
 > [`docs/guias/teclado-matriz.md`](../guias/teclado-matriz.md).
 
 ---
@@ -50,6 +51,6 @@ Este layout descreve a **grelha de teclas da calculadora científica** (funçõe
 
 | Ficheiro | Descrição |
 | -------- | ----------- |
-| `mapa-keycaps.png` | Mapa estático keycap ↔ GPIO (layout de produto atualizado). |
+| `mapa-keycaps.jpg` | Mapa estático keycap ↔ GPIO (layout de produto atualizado). |
 | `mapa-teclado.html` | Mapa interativo das 38 teclas e das suas funções. |
 | `keyboard-layout.json` | Dados crus do layout (export KLE). |

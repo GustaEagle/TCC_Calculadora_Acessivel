@@ -44,16 +44,16 @@ Esta lista detalha os componentes de hardware e materiais utilizados na constru�
 
 ## 4. Teclado Mecânico Físico Tátil
 
-### Cherry MX Red Switches
-* **Produto:** Switch Red 
+### Huano Brown Switches
+* **Produto:** Switch Huano Brown (haste MX, 3 pinos, soquete **hotswap**)
 * **Especificações:**
-  * Estilo de Chave: Linear.
-  * Força de Atuação Requerida (Resistência): Leve, de apenas 45 cN.
-  * Ponto de Pré-Curso: Distância curta em torno de 2.0 mm de fundo de tecla de acionamento rápido base.
-  * Curso Total: 4.0 mm.
-  * Resistência certificada: Mais de 100 milhões de repetições suportadas no switch.
-* **Descrição:** Adotados para perfazer a rede de botões tátil principal (organizados numa matriz customizada 7x7 de portas lógicas atreladas nas interfaces GPIO). Eles asseguram digitações mais constantes e velozes para o usuário, ao mesmo tempo criando uma ausência do 'click' mecânico notório o que deixa a trilha mais suave (linearidade), e deixa a evidência puramente atrelada aos anúncios áudios (bipe eletrônico / voz) da Calculadora Acessível.
-* **Link de Referência:** [Guia do Switch Cherry MX](https://www.daskeyboard.com/blog/cherry-mx-switches/)
+  * Estilo de chave: **tátil** — há um *bump* no ponto de atuação; não é linear (como o Cherry MX Red) e não é *clicky*.
+  * Força de atuação: cerca de **45–55 cN**, com pico tátil em torno de **55 cN**.
+  * Pré-curso: cerca de **2,0 mm** até o contato.
+  * Curso total: **4,0 mm**.
+  * Vida útil típica de fabricante: da ordem de **50–80 milhões** de ciclos (não os 100 milhões do Cherry MX).
+* **Descrição:** Montados na matriz 6×7 (38 teclas e 4 posições sem switch), ligada aos GPIO do Raspberry Pi. O retorno tátil permite sentir que a tecla disparou sem olhar para o teclado; como não há barra de clique, o anúncio principal continua a ser a voz da calculadora, e não um estalo mecânico.
+* **Link de Referência:** especificações de linha [HUANO Brown](https://keybumps.com/switches/huano-brown.html) (compatível com soquete MX).
 
 ## 5. Áudio e Retorno Auxiliar (TTS)
 
@@ -68,7 +68,7 @@ Esta lista detalha os componentes de hardware e materiais utilizados na constru�
 ### Placa de Circuito Impresso (PCI)
 * **Características / Dimensões:** Modelo dupla face de tamanho limite de 15×15 cm.
 * **Método de Confecção:** Placa em base de tipo Fenolite. O design logístico efetuado através do KiCad com subsequente gravação corrosiva num laboratório físico utilizando percloreto de ferro.
-* **Descrição:** A fundação rígida do layout âncora; que alinha eletrificamente as bases operantes dos perfis de switches do tipo *hotswap*. É um substrato desenhado explicitamente contendo em si cabeçotes do cabeamento conectivo paralelo no formato de trilha (cabo flat) que termina sendo ligado nos terminais elétricos nativos expansivos do Raspberry Pi em formato de 7x7 portas de colunas interligadas.
+* **Descrição:** A fundação rígida do layout âncora; que alinha eletrificamente as bases operantes dos perfis de switches do tipo *hotswap*. É um substrato desenhado explicitamente contendo em si cabeçotes do cabeamento conectivo paralelo no formato de trilha (cabo flat) que termina sendo ligado nos terminais elétricos nativos expansivos do Raspberry Pi na matriz 6×7 (6 linhas e 7 colunas).
 
 ### Elementos Braille de Encapsulamento
 * **Composição de Obra / Fabrica:** Estruturada no elemento de modelagem termoplástica chamado PLA nativo. O procedimento material é manufaturado pela impressora compacta 3D modelo *Bambu Lab A1*.

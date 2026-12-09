@@ -65,7 +65,7 @@ O teclado do produto tem as teclas dedicadas que faltam no PC, e a matriz entra 
 | Consulta de tecla | Tecla `?` | Tecla `?` dedicada (SW25) |
 | `Ans` | Tecla `a` / `A` | Tecla dedicada |
 | Apagar/religar telas | `Ctrl`, depois `Esc` | `Ctrl`, depois `AC` |
-| Modo somente áudio | Funciona (linha digitada + `Enter`) | Não funciona |
+| Modo somente áudio | Funciona (linha digitada + `Enter`; a consulta é a tecla `?` do PC) | Não funciona |
 
 **Referência completa da matriz:** [teclado-matriz.md](teclado-matriz.md) — catálogo das 38 teclas com posição `C#L#` e `SW#`, layout da grade, polaridade e debounce da varredura, bring-up e limitações. Layout visual: [keyboard-layout/](../keyboard-layout/README.md). Ligação elétrica: [pinout.md §6](../raspberry-pi-4b/pinout.md).
 

@@ -1,6 +1,6 @@
 """GPIO assignment of the physical 6x7 keypad matrix on the Pi 4B header (J8).
 
-PRD §6 fixes the keyboard as a Cherry MX hotswap matrix wired straight to the
+PRD §6 fixes the keyboard as a Huano Brown (tactile, MX-stem) hotswap matrix wired straight to the
 Raspberry Pi GPIO by a flat cable, with no microcontroller in between, so the
 row/column-to-GPIO map IS the keyboard driver's contract: the KiCad schematic
 (hardware/pcb/) only names the nets `Row0..Row5` / `Col0..Col6` and leaves the

@@ -67,11 +67,11 @@ Contrato do teclado físico:
 - Matriz **6×7**, 38 switches, 4 posições vazias (`C2L1`, `C2L2`, `C2L3`, `C4L4`).
 - Linha L5 física: **`Ctrl` · `Shift` · `M` · `Ans` · `=` · `AC` · `Del`**.
 - **`M`** = RAD ↔ DEG; **`/`** só divide.
-- Tecla `,`: principal = `.` (decimal); `Shift` = `,` (separador de argumentos).
+- Tecla `.` (C5L4): sozinha insere o ponto decimal; `Shift` insere `,` (separador de argumentos).
 - `Ctrl` / `Shift` / `?` são **toggles** (não se seguram duas teclas).
 - `EXP` (×10ˣ) = `Ctrl` + `e`; não há tecla `exp` na L5.
 
-Mapa colorido keycap ↔ GPIO: [mapa-keycaps.png](../keyboard-layout/mapa-keycaps.png).  
+Mapa colorido keycap ↔ GPIO: [mapa-keycaps.jpg](../keyboard-layout/mapa-keycaps.jpg).  
 Export KLE: [keyboard-layout.json](../keyboard-layout/keyboard-layout.json).
 
 > A documentação de produto descreve este layout. Se o código ainda divergir, alinhar `keypad_pinout.py` / `keypad.py` ao documento — não o contrário sem decisão explícita.

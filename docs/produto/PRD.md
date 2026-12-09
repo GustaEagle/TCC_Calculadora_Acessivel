@@ -1,7 +1,7 @@
 # Documento de requisitos de produto (PRD)
 
 **Projeto:** calculadora científica acessível (hardware + software embarcado)  
-**Versão do documento:** 1.8
+**Versão do documento:** 1.9
 **Status:** rascunho iterativo — evoluir junto ao TCC e à implementação  
 **Referências:** `TCC.txt` (texto legado de materiais/métodos e escopo de funções); `prompt-prd-raspberry.md` (briefing original, não versionado); planejamento temporal em [cronograma/cronograma.md](../../cronograma/cronograma.md); fluxo Git e equipe em [desenvolvimento/GITHUB_WORKFLOW.md](../desenvolvimento/GITHUB_WORKFLOW.md); backlog operacional em [desenvolvimento/Sprints.md](../desenvolvimento/Sprints.md); memória de sessão em [desenvolvimento/CONTEXT.md](../desenvolvimento/CONTEXT.md); índice de documentação em [docs/README.md](../README.md); mapa de pastas do repositório em [desenvolvimento/REPO_STRUCTURE.md](../desenvolvimento/REPO_STRUCTURE.md); Waveshare (notas + CAD) em [waveshare/README.md](../waveshare/README.md); GPIO do Pi 4 em [raspberry-pi-4b/README.md](../raspberry-pi-4b/README.md).
 
@@ -67,6 +67,7 @@ Conforme a seção **2.5 — Recursos disponíveis** de `TCC.txt`, o produto dev
 
 - **Logaritmo decimal** (`log`)
   - **Logaritmo natural** (`ln`)
+- **Logaritmo em outra base** (`logbase`), alternativa de `Shift` da tecla `log`
 
 ---
 
@@ -130,9 +131,9 @@ Conforme a seção **2.5 — Recursos disponíveis** de `TCC.txt`, o produto dev
   - `(`
   - `)`
 
-- Separadores numéricos:
-  - Vírgula (`,`)
-  - Ponto decimal (`.`)
+- Separadores numéricos, ambos na tecla `.` (C5L4):
+  - Ponto decimal (`.`), função principal
+  - Vírgula (`,`), função de `Shift`, para separar argumentos
 
 ---
 
@@ -142,12 +143,13 @@ Conforme a seção **2.5 — Recursos disponíveis** de `TCC.txt`, o produto dev
 - Subtração (`−`)
 - Multiplicação (`×`)
 - Divisão (`÷`)
+- Porcentagem (`%`). A tecla faz parte do produto. O resultado de uma porcentagem depois de soma ou subtração (`50+10%`, hoje 50,1) permanece em aberto até a equipe fixar a calculadora de referência.
 
 ---
 
 **Requisito:** a **lógica de cálculo** do sistema deve produzir resultados **consistentes** com esse catálogo; regras de precedência, formato numérico e tratamento de erros seguem a **seção 13** (códigos e feedback). Definições formais de cada função (domínio no plano real, convenções de ângulo graus/radianos se aplicável) permanecem **alinhadas ao texto acadêmico** em `TCC.txt` §2.5 — não é necessário repetir no PRD uma especificação matemática longa, desde que o comportamento implementado seja o mesmo.
 
-Funções descritas em níveis aninhados representam operações alternativas associadas ao mesmo botão físico/lógico, sendo executadas quando o estado `Ctrl` estiver definido como `true`.
+Funções descritas em níveis aninhados são a alternativa de `Ctrl` da mesma tecla. A alternativa de `Shift`, quando existe, está nomeada no próprio item.
 ### 5.1 Quanto detalhar a seção 5 (sem fugir do escopo)
 
 | Abordagem | Quando usar |
@@ -168,7 +170,7 @@ Funções descritas em níveis aninhados representam operações alternativas as
 | Waveshare UPS HAT | Continuidade elétrica; leitura de carga por **I2C** (ver [waveshare/UPS_HAT.md](../waveshare/UPS_HAT.md)); **avisos** (ex.: **TTS** com bateria baixa) quando implementado; **sem** exigência de persistência de sessão após encerramento. |
 | LCD Waveshare **4,3" HDMI (B)** | Painel local; **modelo, cablagem e `config.txt`** em [waveshare/4.3inch_HDMI_LCD_B.md](../waveshare/4.3inch_HDMI_LCD_B.md). **Interruptor físico** no encapsulamento (com **Braille** no exterior) desliga a **saída HDMI** para o LCD; o painel entra em **standby** conforme o circuito. |
 | Monitor HDMI externo | Segunda saída HDMI; quando em uso, torna-se a saída visual principal com **front dedicado**. |
-| Teclado físico | **Cherry MX Red** em **hotswap**; trilhas na **fenolite**; **barra de pinos** + **cabo flat** até aos **GPIO** do Pi para matriz **6×7**. **Lista de GPIOs e funções** por documento de hardware (a acrescentar). |
+| Teclado físico | **Huano Brown** (tátil, haste MX, **hotswap**); trilhas na **fenolite**; **barra de pinos** + **cabo flat** até aos **GPIO** do Pi para matriz **6×7**. GPIO, fios e posições em [pinout.md §6](../raspberry-pi-4b/pinout.md). |
 | Identificação **Braille** | Peças em **PLA** (impressão **Bambu Lab A1**); notação **Braille português (BR)** segundo **normas oficiais** (rótulos no interruptor / teclas conforme desenho). |
 | PCI | **Fenolite**, **dupla face**, **15×15 cm**; esquemático e layout no **KiCad**; produção por corrosão com **percloreto de ferro**. |
 
@@ -278,16 +280,13 @@ flowchart TD
 
 ## 12. Itens em aberto / perguntas ao autor
 
-- **SO e arranque:** decidir entre **Raspberry Pi OS Lite** (e variantes) e/ou **imagem Buildroot**; **boot rápido** no início da sessão é **requisito de produto** a quantificar por medição e a cruzar com a stack de UI escolhida.
-- **Stack dos front-ends** (LCD e monitor HDMI): ainda por definir (ex.: Qt, GTK, Electron, web local em kiosk, etc.), compatível com o SO escolhido.
-- **Compositor / sessão gráfica** (se Pi OS): **Wayland** vs **X11** — impacto em detecção HDMI, rendimento e arranque.
-- **Mapeamento GPIO do teclado (matriz 6×7):**
-    - **Rows (Linhas):** Row0: GPIO26, Row1: GPIO32, Row2: GPIO26, Row3: GPIO18, Row4: GPIO24, Row5: GPIO33.
-    - **Cols (Colunas):** Col0: GPIO12, Col1: GPIO16, Col2: GPIO15, Col3: GPIO19, Col4: GPIO23, Col5: GPIO29, Col6: GPIO31.
+- **SO e arranque:** as vias de imagem estão em [build-img-linux.md](../guias/build-img-linux.md) (Pi OS Lite, Alpine e Buildroot). O tempo de boot continua por medir.
+- **Front-ends:** LCD e monitor HDMI usam Tkinter (`ttkbootstrap`), em `software/ui/`. O kiosk documentado usa X11.
+- **Mapeamento GPIO da matriz 6×7:** o mapa vigente está em [pinout.md §6](../raspberry-pi-4b/pinout.md).
 - **UPS HAT:** Utiliza barramento **I2C** (SDA/SCL padrão do Raspberry Pi).
 - **Limiares** de software: percentagem ou tensão mínima para **“bateria baixa”** (TTS) e tempos de **debounce** do teclado — calibrar com hardware real.
 
-**Decisões já registadas (não reabrir aqui):** modelo LCD **4,3" HDMI (B)** Waveshare em `docs/waveshare/`; **interruptor físico** do LCD com **Braille** no encapsulamento; **Braille PT-BR** em **PLA** (Bambu Lab A1); teclado **Cherry MX Red** + **hotswap** + **flat** para GPIO **sem** MCU intermédio; **HDMI0 = LCD** e **HDMI1 = monitor externo**; **motor de cálculo em Python**; **TTS em português (Brasil)** pela voz neural **`cadu` (Piper)**, offline, com o **`espeak-ng`** como fonemizador e **fallback** (WRN-011); UPS com **aviso de carga**, **sem** persistência obrigatória de sessão.
+**Decisões já registadas (não reabrir aqui):** modelo LCD **4,3" HDMI (B)** Waveshare em `docs/waveshare/`; **interruptor físico** do LCD com **Braille** no encapsulamento; **Braille PT-BR** em **PLA** (Bambu Lab A1); teclado **Huano Brown** (tátil, haste MX) + **hotswap** + **flat** para GPIO **sem** MCU intermédio; **HDMI0 = LCD** e **HDMI1 = monitor externo**; **motor de cálculo em Python**; **TTS em português (Brasil)** pela voz neural **`cadu` (Piper)**, offline, com o **`espeak-ng`** como fonemizador e **fallback** (WRN-011); UPS com **aviso de carga**, **sem** persistência obrigatória de sessão.
 
 ---
 
@@ -356,3 +355,4 @@ Nenhum código novo foi criado e o catálogo matemático da **seção 5** não m
 | 1.6 | 2026-11-02 | §13.3: registo do estado de implementação dos códigos — **ERR-009** passa a ser emitido (aridade das conversões de coordenadas), **ERR-008** passa a cobrir aridade incompleta, e o prefixo falado passa a derivar da **prioridade** (o `ERR-008` é P2, logo «Aviso 008»). Sem códigos novos e **sem** alteração do catálogo da §5. Versão 1.6. |
 | 1.7 | 2026-11-04 | §5: fixado o **sentido** das conversões de coordenadas na convenção das calculadoras científicas (`Pol(x,y)`→`(r,ângulo)`, `Rec(r,ângulo)`→`(x,y)`) — a ambiguidade anterior produzia resultados errados em bancada; registado que as duas devolvem **os dois valores**. Registada também a tecla **`EXP`** como notação científica (×10ˣ), não como função nova. Sem alteração do conjunto de operações da §5. Versão 1.7. |
 | 1.8 | 2026-11-20 | §5: registrada a avaliação da T08 — aritmética complexa fica fora do catálogo. Fala: decimais com «vírgula», separador de argumentos «ponto e vírgula», funções anunciam a abertura de parênteses. Entrada: multiplicação implícita como **notação** (`2(3)`, `2π`), sem operação nova. Sem alteração do conjunto de operações da §5. Versão 1.8. |
+| 1.9 | 2026-12-09 | §5: registrados o logaritmo em outra base (`Shift` + `log`), a porcentagem e a tecla `.` (ponto na função principal, vírgula no `Shift`). §6 e §12: GPIO remetido ao pinout; interface Tkinter e vias de imagem já documentadas. A lista antiga de GPIO sai desta seção. Teclado físico: **Huano Brown** (tátil), no lugar do Cherry MX Red (linear). Versão 1.9. |
