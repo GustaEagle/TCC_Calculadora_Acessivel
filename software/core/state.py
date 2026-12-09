@@ -28,10 +28,12 @@ class CalculatorState:
             # List of function identifiers that should be deleted as a single block
             # Function tokens end with '(' as per the button definitions in app.py;
             # nCr/nPr são INFIXOS (" nCr ", sem parênteses) e também têm de sair
-            # de uma vez - apagar só o "r" deixaria " nC " na expressão.
+            # de uma vez - apagar só o "r" deixaria " nC " na expressão. O "Ans"
+            # também é UMA tecla: apagá-lo letra a letra deixava "An" e "A".
             prefixes = [
                 "polar(", "rect(", "sen(", "asin(", "cos(", "acos(", "tan(", "atan(",
-                "log(", "ln(", "logbase(", "inv(", "sqrt(", "exp(", " nCr ", " nPr "
+                "log(", "ln(", "logbase(", "inv(", "sqrt(", "exp(", " nCr ", " nPr ",
+                "Ans",
             ]
             for p in prefixes:
                 if self.expression.endswith(p):
