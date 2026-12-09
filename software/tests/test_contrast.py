@@ -1,7 +1,14 @@
 import unittest
 
 from software.ui.shared.contrast import contrast_ratio, hex_to_rgb, meets_wcag_aa
-from software.ui.shared.palette import BUTTON_PALETTE, DISPLAY_BACKGROUND, DISPLAY_FOREGROUND
+from software.ui.shared.palette import (
+    BUTTON_PALETTE,
+    DISPLAY_BACKGROUND,
+    DISPLAY_FOREGROUND,
+    VOLUME_CARD,
+    VOLUME_CARD_UNAVAILABLE,
+    VOLUME_TROUGH,
+)
 
 
 class ContrastRatioTest(unittest.TestCase):
@@ -51,6 +58,16 @@ class ButtonPaletteWcagTest(unittest.TestCase):
         bg = hex_to_rgb(DISPLAY_BACKGROUND)
         fg = hex_to_rgb(DISPLAY_FOREGROUND)
         self.assertTrue(meets_wcag_aa(bg, fg, large_text=True))
+
+    def test_volume_card_text_meets_wcag_aa(self) -> None:
+        for colors in (VOLUME_CARD, VOLUME_CARD_UNAVAILABLE):
+            bg, fg = hex_to_rgb(colors.background), hex_to_rgb(colors.foreground)
+            self.assertTrue(meets_wcag_aa(bg, fg), colors)
+
+    def test_volume_bar_fill_stands_out_from_its_trough(self) -> None:
+        # WCAG 1.4.11 (componentes gráficos): 3:1, o mesmo número do texto grande.
+        fill, trough = hex_to_rgb(VOLUME_CARD.foreground), hex_to_rgb(VOLUME_TROUGH)
+        self.assertTrue(meets_wcag_aa(fill, trough, large_text=True))
 
 
 if __name__ == "__main__":

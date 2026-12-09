@@ -115,6 +115,29 @@ class MatrixKeysInFrontsTest(unittest.TestCase):
                 app.volume.decrease.assert_called_once()
                 self.assertEqual(app.state.expression, "", "Ctrl + '-' não digita operador")
 
+    def test_usb_keyboard_ctrl_plus_and_minus_change_volume(self) -> None:
+        """O teclado USB (bring-up no Pi) entrega só o token primário: sem o
+        complemento do front, Ctrl e depois "+" digitava o operador."""
+        for name in self.FRONTS:
+            with self.subTest(front=name), self.front(name) as (app, _keyboard):
+                app.volume = mock.MagicMock()
+                app.volume.increase.return_value = 70
+                app.volume.decrease.return_value = 60
+
+                for char, action in (("+", app.volume.increase), ("-", app.volume.decrease)):
+                    app._handle_token("Ctrl", None, None)
+                    app._on_key(mock.Mock(char=char))
+                    action.assert_called_once()
+                    self.assertEqual(app.state.expression, "")
+                    self.assertFalse(app.ctrl_active, "o Ctrl tem de ser consumido")
+
+                # Sem o Ctrl, continuam a ser operadores.
+                for char in "7+2-1":
+                    app._on_key(mock.Mock(char=char))
+                self.assertEqual(app.state.expression, "7+2-1")
+                app.volume.increase.assert_called_once()
+                app.volume.decrease.assert_called_once()
+
     def test_plus_and_minus_without_ctrl_stay_operators(self) -> None:
         for name in self.FRONTS:
             with self.subTest(front=name), self.front(name) as (app, keyboard):

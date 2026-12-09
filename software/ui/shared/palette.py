@@ -28,3 +28,11 @@ BUTTON_PALETTE: dict[str, CategoryColors] = {
 
 DISPLAY_BACKGROUND = "#303030"
 DISPLAY_FOREGROUND = "#FFFFFF"
+
+# Aviso de volume (Ctrl + "+"/"-"): cartão sobre o display, com o nível em texto
+# e numa barra. Azul com o volume ajustado, vermelho quando o mixer não responde.
+VOLUME_CARD = CategoryColors(background="#1B5E86", foreground="#FFFFFF")
+VOLUME_CARD_UNAVAILABLE = CategoryColors(background="#8C2F26", foreground="#FFFFFF")
+# Barra: o preenchimento (VOLUME_CARD.foreground) contra este fundo é o que
+# mostra o nível, por isso o par também é verificado (test_contrast.py).
+VOLUME_TROUGH = "#0D2F43"

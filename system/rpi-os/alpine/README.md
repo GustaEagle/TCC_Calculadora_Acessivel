@@ -295,8 +295,13 @@ Estes passos **só** podem ser confirmados no aparelho (marcados no build com
       **não** pelo HDMI. Confirmar com `aplay -l` que existe a placa `Headphones`
       (bcm2835) e que é o nome usado em `overlay/etc/asound.conf`; `speaker-test -c2 -t wav`
       tem de sair no fone. Se `Headphones` não aparecer, conferir a ordem das linhas
-      no `usercfg.txt` (ver "Ajustes prováveis"). A placa arranca **sem mudo e no
-      volume máximo**: baixe o volume do fone antes do primeiro teste.
+      no `usercfg.txt` (ver "Ajustes prováveis"). A placa arranca **sem mudo e em
+      0 dB**, que é alto: baixe o volume do fone antes do primeiro teste.
+- [ ] **Volume:** `Ctrl` e depois `-` → ouve-se «Volume N por cento» com o número a
+      descer e o som **baixa de facto**; `Ctrl` e depois `+` → sobe. Se ouvir «Volume
+      indisponível», `~/calculadora.log` diz qual controle o `amixer` recusou e
+      `amixer scontrols` lista os que existem (no jack do Pi tem de ser `PCM`).
+      Perto de 100% (acima de 0 dB), confirmar que a voz não distorce.
 - [ ] **Interrupção da fala** (RF-08): apertar `=` enquanto uma tecla ainda está sendo
       anunciada → o anúncio **corta** e só o resultado é falado, sem sobrepor e sem
       `Device or resource busy` do `aplay` (só um `aplay` toca por vez; o ALSA da
@@ -384,8 +389,11 @@ e depois `Esc` (o `AC` do PC). O que só o hardware responde:
   silêncio total, já que o `asound.conf` exige uma placa que não existe. Se a placa
   existir com outro nome, corrija o nome no `asound.conf` (não volte a usar índice
   de card).
-- **Volume do jack:** o driver `snd-bcm2835` cria a placa **sem mudo e em 0 dB**, o
-  máximo. Quando a placa aparece, a regra udev `90-alsa-restore.rules` roda
+- **Volume do jack:** o driver `snd-bcm2835` cria a placa **sem mudo e em 0 dB**. O
+  único controle de volume é o `PCM` — **não existe `Master`** —, de −102,39 a
+  **+4 dB**; na escala do atalho (`amixer -M`), 0 dB são ~86%. O app descobre o
+  controle sozinho (`hw_platform/volume.py`); `CALC_MIXER_CONTROL` no `.xinitrc`
+  força outro. Quando a placa aparece, a regra udev `90-alsa-restore.rules` roda
   `alsactl restore`; sem estado salvo ele cai no `alsactl init`, que também não
   deixa mudo. Um ajuste feito com `amixer` (ex.: `amixer -c Headphones sset PCM 80%`)
   só sobrevive ao reinício se for salvo com `alsactl store` — a mesma regra udev o

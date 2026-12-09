@@ -43,6 +43,7 @@ from software.ui.shared.keypad import (
     NO_FUNCTION_SPEECH,
     SPEAK_EXPRESSION_TOKEN,
     VOLUME_DOWN_TOKEN,
+    VOLUME_TOKEN_BY_KEY,
     VOLUME_UP_TOKEN,
     key_description,
     spoken_token,
@@ -65,6 +66,7 @@ from software.ui.shared.video_blackout import (
 from software.ui.shared.battery_indicator import BatteryIndicatorWatch
 from software.ui.shared.matrix_input import MatrixInputPump
 from software.ui.shared.video_watch import VideoOutputWatch
+from software.ui.shared.volume_indicator import VolumeIndicator
 
 logger = logging.getLogger(__name__)
 
@@ -165,6 +167,9 @@ class CalculatorApp:
         # Aviso de bateria na tela: a voz sai do BatteryMonitor (app.py), que
         # vive numa thread; aqui só se consulta a última leitura no laço do Tk.
         self.battery_watch = BatteryIndicatorWatch(self.root, battery, self._show_battery)
+        # Nível do volume na tela ao ajustar (a voz sozinha não basta a quem
+        # enxerga parcialmente). Depois do layout, para ficar por cima dele.
+        self.volume_indicator = VolumeIndicator(self.root, self.stack, FONT_SIZES["expression"])
         self.matrix_input: MatrixInputPump | None = None
         if keypad_matrix is not None:
             self.matrix_input = MatrixInputPump(
@@ -210,6 +215,7 @@ class CalculatorApp:
             self.root.mainloop()
         finally:
             self.battery_watch.stop()
+            self.volume_indicator.stop()
             if self.matrix_input is not None:
                 self.matrix_input.stop()
 
@@ -397,6 +403,9 @@ class CalculatorApp:
         # Idem para o AC: Ctrl + AC (Ctrl e depois Esc no PC) apaga/religa as telas.
         if primary == "AC" and secondary is None:
             secondary = BLACKOUT_TOKEN
+        # E para o volume: Ctrl + "+"/"-" também no teclado USB/PC.
+        if secondary is None:
+            secondary = VOLUME_TOKEN_BY_KEY.get(primary)
 
         # Tecla "?": modificador de consulta. Liga o modo e a PRÓXIMA tecla é
         # descrita em vez de executada. Pressionar "?" outra vez cancela.
@@ -532,12 +541,13 @@ class CalculatorApp:
         self.battery_label.configure(bootstyle=style)
 
     def _change_volume(self, up: bool) -> None:
-        """Ajusta o volume do sistema e anuncia o novo nível (prioridade CONFIG).
+        """Ajusta o volume do sistema, mostra e anuncia o novo nível (prioridade CONFIG).
 
         Usa interrupt_and_say com prioridade de configuração: o anúncio do volume
         corta o feedback de teclas/resultados, mas nunca o alerta de bateria.
         """
         level = self.volume.increase() if up else self.volume.decrease()
+        self.volume_indicator.show(level)
         if level is None:
             self.speech.interrupt_and_say("Volume indisponível", priority=SpeechService.CONFIG)
         else:

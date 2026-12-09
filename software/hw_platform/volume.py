@@ -24,9 +24,14 @@ logger = logging.getLogger(__name__)
 
 # Binário e controle do mixer (sobrescritíveis — teste e hardware variam).
 _AMIXER = os.environ.get("CALC_AMIXER", "amixer")
-# "Master" é o controle padrão; na saída HDMI do Pi pode ser "PCM" ou "HDMI".
-# Troca por CALC_MIXER_CONTROL sem tocar no código.
-_DEFAULT_CONTROL = os.environ.get("CALC_MIXER_CONTROL", "Master")
+# Força um controle específico, sem detecção. Vazio = descobrir sozinho.
+_FORCED_CONTROL = os.environ.get("CALC_MIXER_CONTROL", "")
+# O nome do controle depende da PLACA, por isso é descoberto e não fixo: o PC
+# costuma ter "Master", mas o jack do Pi (snd-bcm2835, a saída do produto) só
+# tem "PCM" - "Headphone" em kernels antigos. Com "Master" fixo, o atalho de
+# volume respondia sempre "Volume indisponível" no aparelho. "Master" vem
+# primeiro porque, nas placas que têm os dois, é ele o volume geral.
+_CONTROL_CANDIDATES = ("Master", "PCM", "Headphone")
 
 # Passo de cada aumento/diminuição, em pontos percentuais. Ajustável por ambiente.
 _DEFAULT_STEP = int(os.environ.get("CALC_VOLUME_STEP", "10"))
@@ -57,19 +62,26 @@ class VolumeController:
         *,
         runner=subprocess.run,
     ) -> None:
-        self._control = control or _DEFAULT_CONTROL
+        forced = control or _FORCED_CONTROL
+        self._candidates = (forced,) if forced else _CONTROL_CANDIDATES
+        self._control: str | None = None  # descoberto no primeiro uso
         self._step = max(1, step)
         self._run = runner  # injetável para teste
 
     def current(self) -> int | None:
         """Nível atual do mixer (0–100), ou None se não der para ler."""
-        out = self._amixer("get", self._control)
-        return self._parse_percent(out)
+        control = self._find_control()
+        if control is None:
+            return None
+        return self._parse_percent(self._amixer("get", control))
 
     def set_percent(self, percent: int) -> int | None:
         """Define o nível, limitado a [0, 100]. Devolve o nível efetivo."""
+        control = self._find_control()
+        if control is None:
+            return None
         target = _clamp(percent)
-        out = self._amixer("set", self._control, f"{target}%")
+        out = self._amixer("set", control, f"{target}%")
         if out is None:
             return None
         # Preferimos o valor relatado pelo próprio amixer; se não vier, o alvo.
@@ -90,6 +102,26 @@ class VolumeController:
             return None
         return self.set_percent(current + delta)
 
+    def _find_control(self) -> str | None:
+        """Primeiro controle candidato que existe na placa e tem volume.
+
+        Só o sucesso é guardado: se a placa ainda não estiver pronta, o próximo
+        toque tenta de novo. Exigir a percentagem descarta controles que só têm
+        a chave de mudo.
+        """
+        if self._control is None:
+            for name in self._candidates:
+                if self._parse_percent(self._amixer("get", name)) is not None:
+                    self._control = name
+                    logger.info("volume: usando o controle %r do mixer", name)
+                    break
+            else:
+                logger.warning(
+                    "volume indisponível: nenhum controle utilizável entre %s",
+                    ", ".join(self._candidates),
+                )
+        return self._control
+
     def _amixer(self, *args: str) -> str | None:
         """Roda `amixer -M <args>` e devolve a stdout, ou None em falha.
 
@@ -101,7 +133,9 @@ class VolumeController:
         try:
             proc = self._run(cmd, capture_output=True, text=True, check=True)
         except (OSError, subprocess.CalledProcessError) as exc:
-            logger.warning("amixer %s falhou: %s", " ".join(args), exc)
+            # O motivo real ("Unable to find simple control...") vem na stderr.
+            reason = (getattr(exc, "stderr", None) or str(exc)).strip()
+            logger.warning("amixer %s falhou: %s", " ".join(args), reason)
             return None
         return proc.stdout
 

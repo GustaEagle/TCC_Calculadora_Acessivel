@@ -37,6 +37,7 @@ Válido ao rodar `python software/app.py --force-mode hdmi` ou `--force-mode lcd
 | `?` | **Consulta de tecla** | Pressione `?` e depois qualquer tecla: a voz descreve as três funções dela e a tecla **não é executada**. `?` outra vez cancela. A mesma tecla `?` da matriz |
 | `Ctrl` depois `Esc` | **Apagar/religar telas** | O mesmo `Ctrl` + `AC` da matriz (ver [§3](#apagar-e-religar-as-telas-ctrl-depois-esc)). **No Windows, pressione em sequência** (solte o `Ctrl` antes do `Esc`): `Ctrl`+`Esc` juntos abrem o menu Iniciar |
 | `Ctrl` depois `a` | **Histórico** | LCD: abre/fecha o painel de histórico. HDMI: anuncia o histórico por voz (o painel já é permanente) |
+| `Ctrl` depois `+` ou `-` | **Volume** | Aumenta / diminui o volume, anuncia o novo nível e o mostra na tela (cartão com o número e uma barra, que some sozinho após 2,5 s). Use o `+` do **teclado numérico**: onde o `+` exige `Shift` (ABNT2), o `Shift` também é um modificador da calculadora, e no HDMI `Ctrl` + `Shift` juntos descrevem a tecla em vez de a executar ([§4](#4-ctrl--shift-juntos--modo-o-que-faz-esta-tecla-só-hdmi)) |
 | `Espaço` (com o foco no botão) | **Mostrar/Ocultar teclado** | Só no HDMI: o teclado na tela começa oculto e o botão do rodapé recebe o foco inicial — `Espaço` alterna. **Não** use `Enter` (está ligado ao `=`) |
 
 ### Símbolos aceites diretamente
@@ -59,7 +60,7 @@ O teclado do produto tem as teclas dedicadas que faltam no PC, e a matriz entra 
 
 | | Teclado de PC | Matriz 6×7 |
 | --- | ------------- | ---------- |
-| Funções secundárias (`Ctrl`/`Shift`) | Só em `a` (`Ans`) e `Esc` (`AC`) | Em **todas** as teclas que têm uma |
+| Funções secundárias (`Ctrl`/`Shift`) | Só em `a` (`Ans`), `Esc` (`AC`) e, com `Ctrl`, em `+` / `-` (volume) | Em **todas** as teclas que têm uma |
 | Funções científicas (`sen`, `log`, `√`, `nCr`, …) | Sem atalho — só pelos botões na tela (HDMI) | Tecla dedicada |
 | Consulta de tecla | Tecla `?` | Tecla `?` dedicada (SW25) |
 | `Ans` | Tecla `a` / `A` | Tecla dedicada |
