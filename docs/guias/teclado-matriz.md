@@ -28,14 +28,14 @@ As tabelas abaixo foram **geradas a partir desses módulos** — se o código mu
   L2   tan     log       ·       4       5       6       *
   L3  x⁻¹       ^        ·       1       2       3       -
   L4     ?     nCr       √       0       ·       ,       +
-  L5  Ctrl     exp   Shift     Ans       =      AC     Del
+  L5  Ctrl     Shift     M     Ans       =      AC     Del
 ```
 
 - **Bloco esquerdo** (`C0`–`C2`): funções científicas e os dois modificadores.
 - **Bloco direito** (`C3`–`C6`): dígitos, operadores e as teclas de controlo.
 - `C#L#` é a **coordenada elétrica** (coluna, linha), a mesma que o scanner usa nos seus eventos e que aparece no log de bring-up.
 
-Layout visual para impressão/edição: [keyboard-layout/](../keyboard-layout/README.md) (formato KLE). Ligação elétrica de cada fio: [pinout.md §6](../raspberry-pi-4b/pinout.md).
+Layout visual: [mapa-keycaps.png](../keyboard-layout/mapa-keycaps.png) · [keyboard-layout/](../keyboard-layout/README.md) (KLE). Ligação elétrica de cada fio: [pinout.md §6](../raspberry-pi-4b/pinout.md). Guia do usuário: [guia-do-usuario.md](guia-do-usuario.md).
 
 ---
 
@@ -75,7 +75,7 @@ Diferente do teclado de PC, na matriz **toda** tecla traz as suas funções secu
 | `7` | `7` | — | — | `C3L1` | SW9 |
 | `8` | `8` | — | — | `C4L1` | SW10 |
 | `9` | `9` | — | — | `C5L1` | SW11 |
-| `/` | `/` | — | **RAD/DEG** | `C6L1` | SW12 |
+| `/` | `/` | — | — | `C6L1` | SW12 |
 | `tan` | `tan(` | `atan(` | — | `C0L2` | SW13 |
 | `log` | `log(` | `ln(` | `logbase(` | `C1L2` | SW14 |
 | `4` | `4` | — | — | `C3L2` | SW15 |
@@ -95,20 +95,20 @@ Diferente do teclado de PC, na matriz **toda** tecla traz as suas funções secu
 | `,` | `.` (ponto decimal) | — | `,` (separador de argumentos) | `C5L4` | SW29 |
 | `+` | `+` | **Volume +** | — | `C6L4` | SW30 |
 | `Ctrl` | liga/desliga `CTRL` | — | — | `C0L5` | SW31 |
-| `exp` | liga/desliga `SHIFT` | — | — | `C1L5` | SW32 |
-| `Shift` | **RAD/DEG** (alterna graus/radianos) | — | — | `C2L5` | SW33 |
+| `Shift` | liga/desliga `SHIFT` | — | — | `C1L5` | SW32 |
+| `M` | **RAD/DEG** (alterna graus/radianos) | — | — | `C2L5` | SW33 |
 | `Ans` | resposta anterior | **Histórico** | **Ler a expressão** | `C3L5` | SW34 |
 | `=` | calcula | **Última resposta** | **Última resposta** | `C4L5` | SW35 |
 | `AC` | limpa tudo | **Apaga/religa as telas** | — | `C5L5` | SW36 |
 | `Del` | apaga o último item | — | — | `C6L5` | SW37 |
 
-**Sem função secundária:** `x!`, `x⁻¹`, `^`, `√`, `%`, `(`, `)`, `Del`, os dígitos e `*`.
+**Sem função secundária:** `x!`, `x⁻¹`, `^`, `√`, `%`, `(`, `)`, `/`, `Del`, os dígitos e `*`.
 
-> **Keycaps desalinhados na linha L5.** A tecla `EXP` passou a ser a função de `Ctrl` da tecla `e` (Euler). Isso libertou a tecla impressa `exp`, que assumiu o **`Shift`**, e empurrou a tecla impressa `Shift` para o **RAD/DEG**. Os keycaps impressos precisam de ser **trocados de posição** no hotswap (e reetiquetados em Braille). A ordem resultante — `Ctrl`, `Shift`, RAD/DEG — é a mesma dos botões na tela, que antes não coincidia.
+> **Linha L5.** A ordem física é `Ctrl`, `Shift`, `M`. A tecla **`M`** é a dedicada à alternância **RAD/DEG**. A notação científica `EXP` (×10ˣ) fica em **`Ctrl` + `e`** (SW6), não numa tecla própria desta linha.
 
 ### A tecla `,` e o ponto decimal
 
-A tecla impressa `,` produz **`.`** (ponto decimal) quando pressionada sozinha, e **`,`** (vírgula) com `Shift`. O motor usa ponto para decimais e vírgula para separar argumentos das funções **binárias** — hoje as conversões de coordenadas: `Pol(3,4)` digita-se `Pol` `3` `Shift` `,` `4` `)`.
+A tecla impressa `,` produz **`.`** (ponto decimal) quando pressionada sozinha, e **`,`** (vírgula, separador de argumentos) com `Shift`. O motor usa ponto para decimais e vírgula para separar argumentos das funções **binárias** — hoje as conversões de coordenadas: `Pol(3,4)` digita-se `Pol` `3` `Shift` `,` `4` `)`.
 
 ### Conversões de coordenadas: `Pol` e `Rec`
 
@@ -210,7 +210,7 @@ Duas coisas ainda dependem do modelo de calculadora que a equipe vai usar como r
 | ------- | ------ | --------- |
 | **Histórico** | `Ctrl` → `Ans` | Últimos cálculos **bem-sucedidos** (10 no HDMI, 6 no LCD), do mais recente ao mais antigo. No LCD abre um painel; qualquer outra tecla o fecha |
 | **Última resposta** | `Ctrl` → `=` ou `Shift` → `=` | Reanuncia o último resultado **completo** (sem o truncamento do display), **sem recalcular** e **sem tocar** na expressão em curso |
-| **Graus ↔ radianos** | tecla `Shift` (keycap), ou `Shift` → `/` | Alterna RAD/DEG; a voz confirma o modo novo. Tem agora tecla **dedicada** (a impressa `Shift`); o `Shift` → `/` continua a funcionar |
+| **Graus ↔ radianos** | tecla `M` | Alterna RAD/DEG; a voz confirma o modo novo. É a tecla **dedicada** na linha L5 — a tecla `/` só divide |
 | **Apagar/religar telas** | `Ctrl` → `AC` | Desliga **todas** as saídas de vídeo (ver §5). Não limpa a expressão |
 | **Limpar tudo** | `AC` | Limpa expressão e último resultado. Com as telas apagadas, **religa-as** antes de limpar |
 | **Volume** | `Ctrl` → `+` ou `Ctrl` → `-` | Aumenta / diminui o volume da voz |

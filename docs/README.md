@@ -7,7 +7,7 @@ A pasta está organizada **por contexto**: cada subpasta responde a uma pergunta
 | Pasta | Responde a | Conteúdo |
 | ----- | ---------- | -------- |
 | [produto/](produto/) | *O que o produto deve fazer?* | PRD (referência normativa) e materiais/métodos do TCC |
-| [guias/](guias/) | *Como se usa e como se faz rodar?* | Teclado da matriz, teclado de PC, imagem de arranque (kiosk) no Pi |
+| [guias/](guias/) | *Como se usa e como se faz rodar?* | Guia do usuário, guia do projeto, teclado da matriz, teclado de PC, imagem de arranque (kiosk) no Pi |
 | [desenvolvimento/](desenvolvimento/) | *Como a equipe trabalha?* | Fluxo Git, mapa do repositório, backlog, memória de sessão, registo semanal |
 | [testes/](testes/) | *O que já foi validado?* | Relatórios de testes e roteiro de usabilidade |
 | [raspberry-pi-4b/](raspberry-pi-4b/) | *Como é a placa?* | Pinout do header J8 (40 pinos), datasheet, diagrama |
@@ -31,6 +31,8 @@ A pasta está organizada **por contexto**: cada subpasta responde a uma pergunta
 | Documento | Para quê |
 | --------- | -------- |
 | [produto/PRD.md](produto/PRD.md) | Requisitos, escopo e arquitetura — **normativo**; desvios exigem atualizar o PRD |
+| [guias/guia-do-usuario.md](guias/guia-do-usuario.md) | **Guia do usuário**: como operar a calculadora no dia a dia |
+| [guias/guia-do-projeto.md](guias/guia-do-projeto.md) | **Guia do projeto**: arquitetura, pastas e por onde começar |
 | [guias/teclado-matriz.md](guias/teclado-matriz.md) | **Teclado físico do produto**: as 38 teclas da matriz 6×7 e o que cada uma faz |
 | [guias/comandos-teclado.md](guias/comandos-teclado.md) | Os mesmos comandos no teclado de PC (desenvolvimento e testes) |
 | [raspberry-pi-4b/pinout.md](raspberry-pi-4b/pinout.md) | Pinagem J8 e atribuição de GPIO da matriz (contrato com o código) |

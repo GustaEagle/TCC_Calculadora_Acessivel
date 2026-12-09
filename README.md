@@ -16,6 +16,8 @@ A pasta [`docs/`](docs/README.md) está organizada **por contexto** — comece p
 | --------- | --------- |
 | [docs/README.md](docs/README.md) | **Índice da documentação** — o que existe e em que pasta |
 | [docs/produto/PRD.md](docs/produto/PRD.md) | Requisitos de produto, escopo e arquitetura em alto nível (**normativo**) |
+| [docs/guias/guia-do-usuario.md](docs/guias/guia-do-usuario.md) | **Guia do usuário**: operação diária da calculadora |
+| [docs/guias/guia-do-projeto.md](docs/guias/guia-do-projeto.md) | **Guia do projeto**: visão do repositório e arquitetura |
 | [docs/guias/teclado-matriz.md](docs/guias/teclado-matriz.md) | **Teclado físico (matriz 6×7)**: as 38 teclas, funções com Ctrl/Shift, GPIO e diagnóstico |
 | [docs/guias/comandos-teclado.md](docs/guias/comandos-teclado.md) | Comandos no teclado de PC: Ctrl/Shift, histórico, última resposta |
 | [docs/guias/build-img-linux.md](docs/guias/build-img-linux.md) | Arranque em modo kiosk no Raspberry Pi 4B |

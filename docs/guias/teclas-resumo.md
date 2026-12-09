@@ -49,22 +49,20 @@ separador de argumentos) com `Shift`.
 | `=` | calcula | última resposta | última resposta |
 | `AC` | limpa tudo | **apaga / religa as telas** | — |
 | `Del` | apaga o último item | — | — |
-| `/` | `/` | — | **RAD ↔ DEG** |
+| `/` | `/` (só divisão) | — | — |
 | `+` `-` | operadores | **volume + / −** | — |
-| `,` | `.` decimal | — | `,` separador |
+| `,` | `.` decimal | — | `,` separador de argumentos |
 | `?` | **consulta de tecla** | — | — |
-| `exp` (keycap) | liga/desliga `SHIFT` | — | — |
-| `Shift` (keycap) | **RAD ↔ DEG** | — | — |
+| `Shift` | liga/desliga `SHIFT` | — | — |
+| `M` | **RAD ↔ DEG** | — | — |
 
-> **Os keycaps `exp` e `Shift` não fazem o que está impresso neles.** Com a
-> tecla `EXP` realojada no `Ctrl` da tecla `e`, a tecla impressa `exp` ficou
-> livre e assumiu o `Shift`; a impressa `Shift` assumiu o RAD/DEG. Troque os
-> dois keycaps de posição no hotswap para a legenda voltar a bater com a função.
+> **Linha L5:** `Ctrl`, `Shift`, `M`. A tecla **`M`** alterna graus/radianos; a
+> `/` não tem essa função.
 
 > **`Pol` e `Rec` dizem o destino da conversão.** `Pol(x,y)` devolve
 > `(r, ângulo)` e `Rec(r,ângulo)` devolve `(x, y)` — como numa Casio. Os dois
 > valores aparecem em **duas linhas** na tela. **`EXP` é expoente de base dez**
-> (`3 EXP 8` = 3×10⁸); a exponencial de Euler é `e` `^` `x`.
+> (`Ctrl` + `e`; `3 EXP 8` = 3×10⁸); a exponencial de Euler é `e` `^` `x`.
 
 ---
 
@@ -116,7 +114,6 @@ do ponto:
 - [comandos-teclado.md](comandos-teclado.md) — os mesmos comandos no **teclado de
   PC** (desenvolvimento e testes)
 
-> As funções acima vêm de `software/ui/shared/keypad.py`, e as posições de
-> `software/hw_platform/keypad_pinout.py`. Se o código mudar, este resumo e a
-> referência ficam desatualizados — foi o que aconteceu com três atalhos
-> (volume e "ler a expressão"), que existiam no código e faltavam na tabela.
+> Referência de produto alinhada ao layout físico (`Ctrl` / `Shift` / `M`).
+> O código em `keypad.py` / `keypad_pinout.py` pode ainda divergir até o
+> alinhamento de software correspondente.

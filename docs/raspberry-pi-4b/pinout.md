@@ -210,9 +210,9 @@ Grade vista de frente, colunas `C0…C6` da esquerda para a direita. Cada célul
 | **L2** | SW13 `tan` | SW14 `log` | — | SW15 `4` | SW16 `5` | SW17 `6` | SW18 `*` |
 | **L3** | SW19 `x^-1` | SW20 `^` | — | SW21 `1` | SW22 `2` | SW23 `3` | SW24 `-` |
 | **L4** | SW25 `?` | SW26 `nCr` | SW27 `√` | SW28 `0` | — | SW29 `,` | SW30 `+` |
-| **L5** | SW31 `Ctrl` | SW32 `exp` | SW33 `Shift` | SW34 `Ans` | SW35 `=` | SW36 `AC` | SW37 `Del` |
+| **L5** | SW31 `Ctrl` | SW32 `Shift` | SW33 `M` | SW34 `Ans` | SW35 `=` | SW36 `AC` | SW37 `Del` |
 
-Os keycaps acima são as legendas **impressas**; a função de cada tecla está em `docs/guias/teclado-matriz.md`. Duas não coincidem: **SW32 `exp`** é hoje o modificador **`Shift`** e **SW33 `Shift`** é a alternância **RAD/DEG** — a tecla `EXP` (×10ˣ) mudou para o `Ctrl` da tecla `e` (SW6). Os dois keycaps devem ser trocados de posição no hotswap.
+Os keycaps acima são as legendas **impressas**; a função de cada tecla está em `docs/guias/teclado-matriz.md`. Na linha L5, **`M` (SW33)** é a tecla dedicada à alternância **RAD/DEG**; a notação científica `EXP` (×10ˣ) fica em **`Ctrl` + `e`** (SW6).
 
 A tecla **`?`** é a tecla de **consulta**: pressioná-la e depois outra tecla descreve as funções dessa tecla, sem a executar e sem alterar o estado (ver `docs/guias/teclado-matriz.md`).
 

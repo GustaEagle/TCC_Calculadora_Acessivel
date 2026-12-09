@@ -1,11 +1,12 @@
 # Layout de teclado (Keyboard Layout Editor)
 
-Este diretório contém dois ficheiros:
+Este diretório contém os ficheiros do layout visual do teclado:
 
 | Ficheiro | O que é |
 | -------- | ------- |
-| [mapa-teclado.html](mapa-teclado.html) | **Mapa interativo das 38 teclas** — abre por duplo-clique no navegador. Grade 6×7 com seletor de camada (sozinha / `Ctrl` / `Shift`), clique numa tecla para ver `SW#`, coordenada `C#L#`, as três funções e o nome que a **voz** anuncia. Destaca os keycaps que precisam de ser trocados de posição no hotswap. |
-| [keyboard-layout(9).json](keyboard-layout%289%29.json) | Layout **visual** no formato do [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) (KLE), para desenhar/imprimir a disposição física. |
+| [mapa-keycaps.png](mapa-keycaps.png) | **Mapa das keycaps** (PNG): grade 6×7 com coluna/linha, GPIO, pino J8 e `SW#`. L5 = `Ctrl` · `Shift` · `M`. |
+| [mapa-teclado.html](mapa-teclado.html) | **Mapa interativo das 38 teclas** — abre por duplo-clique no navegador. Grade 6×7 com seletor de camada (sozinha / `Ctrl` / `Shift`), clique numa tecla para ver `SW#`, coordenada `C#L#`, as três funções e o nome que a **voz** anuncia. A linha L5 segue `Ctrl`, `Shift`, `M` (`M` = RAD/DEG). |
+| [keyboard-layout.json](keyboard-layout.json) | Layout **visual** no formato do [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) (KLE), para desenhar/imprimir a disposição física. |
 
 > O `mapa-teclado.html` é **gerado** a partir de
 > [`keypad_pinout.py`](../../software/hw_platform/keypad_pinout.py) (posições e keycaps) e
@@ -22,7 +23,7 @@ Este diretório contém dois ficheiros:
 
 1. Abra [keyboard-layout-editor.com](https://www.keyboard-layout-editor.com/).
 2. Menu **Raw data** (painel lateral) ou **Upload JSON** / importação equivalente.
-3. Carregue o ficheiro `keyboard-layout(9).json` desta pasta.
+3. Carregue o ficheiro `keyboard-layout.json` desta pasta.
 4. Para guardar alterações: **Download JSON** no KLE e substitua o ficheiro no repositório (ou guarde com novo nome e atualize este README).
 
 ### Formato
@@ -49,5 +50,6 @@ Este layout descreve a **grelha de teclas da calculadora científica** (funçõe
 
 | Ficheiro | Descrição |
 | -------- | ----------- |
-| `mapa-teclado.html` | Mapa interativo das 38 teclas e das suas funções (gerado do código). |
-| `keyboard-layout(9).json` | Dados crus do layout (export KLE). |
+| `mapa-keycaps.png` | Mapa estático keycap ↔ GPIO (layout de produto atualizado). |
+| `mapa-teclado.html` | Mapa interativo das 38 teclas e das suas funções. |
+| `keyboard-layout.json` | Dados crus do layout (export KLE). |
